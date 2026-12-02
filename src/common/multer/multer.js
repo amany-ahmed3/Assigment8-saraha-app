@@ -26,9 +26,9 @@ export function multerUpload(fileSize = toBytes(5,'MB')){
         storage:diskStorage({
             destination: "uploads",
            filename:function (req,file,cb){
-                console.log(file);  //file info
+              //  console.log(file);  //file info
                 file.originalname=file.originalname.replace(/\s+/g, '-');
-                cb(null,file.originalname)
+                cb(null,`${Date.now()}-${file.originalname}`)
             }
         })
     });
